@@ -1,0 +1,72 @@
+{
+  "day_id": "day13",
+  "quiz_title": "AP CS A - Day 13 Exit Quiz: while Loops & Iteration",
+  "topic": "while Loops, Loop Control Variables, Infinite Loops, and Boundary Tracing",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Consider the following code segment. How many times will the statement System.out.print(\"* \") execute?",
+      "code": "int count = 2;\nwhile (count <= 10) {\n    System.out.print(\"* \");\n    count += 3;\n}",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "Tracing the values of count: Initially count = 2 (2 <= 10 is true, executes iteration 1, count becomes 5). Next, 5 <= 10 is true (executes iteration 2, count becomes 8). Next, 8 <= 10 is true (executes iteration 3, count becomes 11). Finally, 11 <= 10 is false, so the loop terminates. The statement executes exactly 3 times."
+    },
+    {
+      "id": 2,
+      "question": "Consider the following code segment. What is printed as a result of executing this code segment?",
+      "code": "int a = 20;\nint b = 3;\nwhile (a > b) {\n    a -= 5;\n    b += 2;\n}\nSystem.out.println(a + \" \" + b);",
+      "options": [
+        "15 5",
+        "10 7",
+        "5 9",
+        "0 11"
+      ],
+      "correct_answer_index": 2,
+      "explanation": "Tracing variables step by step:\n- Start: a = 20, b = 3. Check: 20 > 3 (true).\n- Iteration 1: a becomes 15, b becomes 5. Check: 15 > 5 (true).\n- Iteration 2: a becomes 10, b becomes 7. Check: 10 > 7 (true).\n- Iteration 3: a becomes 5, b becomes 9. Check: 5 > 9 (false).\nThe loop terminates. The print statement displays '5 9'."
+    },
+    {
+      "id": 3,
+      "question": "Consider the following code segment. What is printed as a result of executing this code segment?",
+      "code": "int n = 543;\nint result = 0;\nwhile (n > 0) {\n    result = (result * 10) + (n % 10);\n    n /= 10;\n}\nSystem.out.println(result);",
+      "options": [
+        "12",
+        "345",
+        "543",
+        "0"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "This algorithm reverses the digits of an integer. Iteration 1: n % 10 = 3, result = (0 * 10) + 3 = 3, n becomes 54. Iteration 2: n % 10 = 4, result = (3 * 10) + 4 = 34, n becomes 5. Iteration 3: n % 10 = 5, result = (34 * 10) + 5 = 345, n becomes 0. The loop terminates with result = 345."
+    },
+    {
+      "id": 4,
+      "question": "Which of the following code segments results in an infinite loop?",
+      "code": "// Segment I:\nint x = 10;\nwhile (x > 0) {\n    x++;\n}\n\n// Segment II:\nint y = 0;\nwhile (y < 10) {\n    y += 2;\n}\n\n// Segment III:\nint z = 1;\nwhile (z != 8) {\n    z += 3;\n}",
+      "options": [
+        "I only",
+        "I and III only",
+        "II and III only",
+        "I, II, and III"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "In Segment I, x starts at 10 and increases infinitely (x++), so x > 0 remains true permanently. In Segment II, y starts at 0, takes values 2, 4, 6, 8, 10, terminating cleanly after 5 iterations. In Segment III, z takes values 1, 4, 7, 10, 13... Since z steps by 3, it skips over 8 entirely, so z != 8 is always true, resulting in an infinite loop. Thus, Segments I and III produce infinite loops."
+    },
+    {
+      "id": 5,
+      "question": "A programmer intends to count how many positive integers less than or equal to 100 are divisible by both 3 and 5. Consider the following code segment with an error. Which change correctly fixes the error?",
+      "code": "int count = 0;\nint k = 1;\nwhile (k < 100) {\n    if (k % 3 == 0 && k % 5 == 0) {\n        count++;\n    }\n    k++;\n}",
+      "options": [
+        "Change while (k < 100) to while (k <= 100)",
+        "Change int k = 1; to int k = 0;",
+        "Change count++ to count += k;",
+        "Change k % 3 == 0 && k % 5 == 0 to k % 3 == 0 || k % 5 == 0"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "The problem specifies integers 'less than or equal to 100'. The loop header while (k < 100) stops when k reaches 100 without evaluating it, causing an off-by-one error. Changing the condition to k <= 100 ensures that 100 is tested."
+    }
+  ]
+}
