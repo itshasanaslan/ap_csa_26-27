@@ -50,61 +50,30 @@ public class LoopAlgorithms {
      * Sums all integers from 1 up to n (inclusive) that are divisible by divisor.
      */
     public static int sumMultiples(int n, int divisor) {
-        int sum = 0;
-        int current = 1;
-        while (current <= n) {
-            if (current % divisor == 0) {
-                sum += current;
-            }
-            current++;
-        }
-        return sum;
+      return 0;
     }
 
     /**
      * Counts the total number of digits in an integer.
      */
     public static int countDigits(int number) {
-        if (number == 0) {
-            return 1;
-        }
-        int num = Math.abs(number);
-        int count = 0;
-        while (num > 0) {
-            count++;
-            num /= 10;
-        }
-        return count;
+      return 0;
     }
 
     /**
      * Sums all individual digits of an integer.
      */
     public static int sumDigits(int number) {
-        int num = Math.abs(number);
-        int sum = 0;
-        while (num > 0) {
-            sum += num % 10;
-            num /= 10;
-        }
-        return sum;
+    
+        return 0;
     }
 
     /**
      * Calculates the number of steps to reach 1 in the Collatz sequence.
      */
     public static int collatzSequenceLength(int start) {
-        int val = start;
-        int steps = 0;
-        while (val > 1) {
-            if (val % 2 == 0) {
-                val /= 2;
-            } else {
-                val = 3 * val + 1;
-            }
-            steps++;
-        }
-        return steps;
+     
+        return 0;
     }
 
     public static void main(String[] args) {

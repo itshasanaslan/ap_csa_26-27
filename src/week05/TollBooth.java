@@ -22,10 +22,11 @@ public class TollBooth {
 
         if (vehicleType == 1) {
             value = 5;
+            int age = 2;
         } else {
             value = 10;
         }
-
+ 
         // TODO 3: Add a $2.50 surcharge if it is rush hour.
         if (isRushHour) {
             value += 2.5;

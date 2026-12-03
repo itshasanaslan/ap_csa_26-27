@@ -5,24 +5,60 @@ import java.util.Scanner;
 public class App {
     public static void main(String[] args) {
 
-        // loop
-        // run a block of code more than once
-        int fingers = 1;
+    
+        // # * # * # * # *           
+        // # hashtag * asterisk
+        // # * 
+        int timesPrinted = 0;
 
-        while (fingers < 11) {
-            System.out.println("Helloo " + fingers);
-            fingers++;
-            int x = 3; // local variable. It will stay here and no one can see it. Not accesible from
-                       // anywhere.
-            // an infinite loop will happen if there are no valid update statement for the
-            // boolean
+            while (timesPrinted < 8) {
+            
+                if (timesPrinted % 2 == 0) {
+                    System.out.print("# ");
+                }
+                else {
+                    System.out.print("* ");
+                }
+            
+                timesPrinted++;
         }
 
-        // 1 to 10
-        // even numbers
 
-        guessTheNumberGame();
+            System.out.println("AFter first while.");
+        // print asterisk 10 times.
+        timesPrinted = 0;
+        while (timesPrinted < 10) {
+            System.out.print("* ");
+            timesPrinted++;
+      
+        }
 
+
+            // print all the numbers from 10 to 0 INCLUSIVELY.
+            //10 9 8 7 6 5 4 3 2 1 0
+
+
+        // prrint from x to y.
+        // do x times
+
+        // 0 10
+
+
+
+// leetcode
+    
+    }
+
+    public static void reminder() {
+        int count = 0;
+        int k = 1;
+        while (k < 100) {
+            if (k % 3 == 0 && k % 5 == 0) {
+                count++;
+                System.out.println(k);
+            }
+            k++;
+        }
     }
 
     public static void guessTheNumberGame() {

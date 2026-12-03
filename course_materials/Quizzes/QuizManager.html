@@ -100,6 +100,7 @@
       cursor: pointer;
       outline: none;
       display: none;
+      max-width: 340px;
     }
 
     .tool-btn {
@@ -135,7 +136,7 @@
     .empty-state {
       padding: 72px 32px;
       text-align: center;
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
     }
 
@@ -305,27 +306,22 @@
       gap: 12px;
     }
 
-   .option-btn {
-  display: flex;
-  align-items: flex-start; /* Aligns A/B/C/D key to the top when options have multiple lines */
-  width: 100%;
-  text-align: left;
-  background: rgba(15, 23, 42, 0.6);
-  border: 2px solid var(--card-border);
-  border-radius: 12px;
-  padding: 15px 18px;
-  color: var(--text-main);
-  font-size: 1.05rem;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  font-family: inherit;
-}
-.option-text {
-  white-space: pre-wrap; /* Renders \n as actual line breaks and preserves spacing */
-  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; /* Optional: clearer for console output options */
-  line-height: 1.45;
-  padding-top: 2px;
-}
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.6);
+      border: 2px solid var(--card-border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      color: var(--text-main);
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
     .option-btn:hover:not(:disabled) {
       border-color: #64748b;
       background: rgba(30, 41, 59, 0.9);
@@ -369,6 +365,12 @@
       flex-shrink: 0;
     }
 
+    .option-text {
+      white-space: pre-wrap;
+      line-height: 1.45;
+      padding-top: 2px;
+    }
+
     .option-btn.selected .option-key {
       background: var(--accent);
       border-color: var(--accent);
@@ -395,6 +397,7 @@
       margin-top: 16px;
       font-size: 1rem;
       line-height: 1.55;
+      white-space: pre-wrap;
       animation: fadeIn 0.2s ease-out;
     }
 
@@ -525,6 +528,79 @@
       margin-bottom: 28px;
     }
 
+    /* GitHub Link Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 600px;
+      padding: 24px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-input {
+      width: 100%;
+      background: var(--code-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: var(--accent);
+    }
+
+    .status-msg {
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .status-msg.error {
+      display: block;
+      color: var(--wrong-text);
+    }
+
+    .status-msg.loading {
+      display: block;
+      color: #a5b4fc;
+    }
+
     @media (max-width: 960px) {
       .content-grid {
         grid-template-columns: 1fr;
@@ -550,21 +626,23 @@
         <input type="file" id="fallback-dir-input" webkitdirectory directory multiple style="display: none;">
         <input type="file" id="single-file-input" accept=".json" style="display: none;">
 
-        <button class="tool-btn primary" id="scan-folder-btn">📂 Scan Quiz Folder</button>
-        <button class="tool-btn" id="open-file-btn">📄 Load Single .json</button>
+        <button class="tool-btn primary" id="open-github-btn">🌐 Load from GitHub Link</button>
+        <button class="tool-btn" id="scan-folder-btn">📂 Local Folder</button>
+        <button class="tool-btn" id="open-file-btn">📄 Single .json</button>
       </div>
     </div>
 
-    <!-- Empty Initial State (Shown until external JSON is loaded) -->
+    <!-- Empty Initial State -->
     <div class="empty-state" id="empty-state">
       <div class="empty-icon">📁</div>
       <h2 class="empty-title" id="empty-title">No Quiz Loaded</h2>
       <p class="empty-desc" id="empty-desc">
-        Click <b>Scan Quiz Folder</b> to load all <code>day1.json</code>, <code>day2.json</code>, etc. files from your directory into the dropdown selector.
+        Load all <code>day1.json</code>, <code>day2.json</code>, etc. files from a public <b>GitHub repository folder</b> or a <b>local directory</b>.
       </p>
       <div class="empty-actions">
-        <button class="action-btn" id="hero-scan-btn">📂 Scan Quiz Folder</button>
-        <button class="secondary-btn" id="hero-reconnect-btn" style="display: none;">🔄 Re-scan Saved Folder</button>
+        <button class="action-btn" id="hero-github-btn">🌐 Load from GitHub Link</button>
+        <button class="secondary-btn" id="hero-scan-btn">📂 Local Folder</button>
+        <button class="secondary-btn" id="hero-reconnect-btn" style="display: none;">🔄 Re-load Saved Source</button>
       </div>
     </div>
 
@@ -631,6 +709,24 @@
     </div>
   </div>
 
+  <!-- GitHub Repo URL Modal -->
+  <div class="modal-overlay" id="github-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Load Quizzes from GitHub Repository</h3>
+        <button class="secondary-btn" id="close-github-btn" style="padding: 6px 12px;">✕</button>
+      </div>
+      <p class="modal-desc">
+        Paste a public GitHub repository URL or folder path (e.g., <code>https://github.com/username/repo/tree/main/quizzes</code>). All <code>.json</code> files inside will be fetched into the dropdown.
+      </p>
+      <input type="text" class="modal-input" id="github-url-input" placeholder="https://github.com/username/apcsa-quizzes/tree/main/quizzes">
+      <div class="status-msg" id="github-status"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="action-btn" id="fetch-github-btn">Load Directory</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Runtime state (Zero hardcoded quizzes)
     let scannedQuizzes = []; // Array of { fileName, data }
@@ -645,6 +741,7 @@
     const emptyStateEl = document.getElementById('empty-state');
     const emptyTitleEl = document.getElementById('empty-title');
     const emptyDescEl = document.getElementById('empty-desc');
+    const heroGithubBtn = document.getElementById('hero-github-btn');
     const heroScanBtn = document.getElementById('hero-scan-btn');
     const heroReconnectBtn = document.getElementById('hero-reconnect-btn');
 
@@ -653,10 +750,18 @@
     const resultsScreenEl = document.getElementById('results-screen');
 
     const quizSelector = document.getElementById('quiz-selector');
+    const openGithubBtn = document.getElementById('open-github-btn');
     const scanFolderBtn = document.getElementById('scan-folder-btn');
     const openFileBtn = document.getElementById('open-file-btn');
     const fallbackDirInput = document.getElementById('fallback-dir-input');
     const singleFileInput = document.getElementById('single-file-input');
+
+    // GitHub Modal Elements
+    const githubModal = document.getElementById('github-modal');
+    const closeGithubBtn = document.getElementById('close-github-btn');
+    const githubUrlInput = document.getElementById('github-url-input');
+    const fetchGithubBtn = document.getElementById('fetch-github-btn');
+    const githubStatusEl = document.getElementById('github-status');
 
     const topicEl = document.getElementById('quiz-topic');
     const titleEl = document.getElementById('quiz-title');
@@ -675,8 +780,120 @@
     const submitBtn = document.getElementById('submit-btn');
     const restartBtn = document.getElementById('restart-btn');
 
+    const GITHUB_STORAGE_KEY = 'apcsa_saved_github_repo';
+
     // =========================================================================
-    // Persistent Directory Handle Storage (IndexedDB) for 1-Click Re-scanning
+    // GitHub Repository Directory Loader (GitHub REST API)
+    // =========================================================================
+    function parseGitHubUrl(rawUrl) {
+      const cleaned = rawUrl.trim().replace(/\/+$/, '');
+
+      // Case 1: Already a GitHub API URL
+      if (cleaned.startsWith('https://api.github.com/repos/')) {
+        return cleaned;
+      }
+
+      // Case 2: Standard GitHub web URL (repo root or /tree/branch/subpath)
+      const match = cleaned.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)(?:\/tree\/([^\/]+)(?:\/(.*))?)?$/i);
+      if (!match) {
+        throw new Error('Invalid GitHub URL. Use format: https://github.com/user/repo or https://github.com/user/repo/tree/main/folder');
+      }
+
+      const [, owner, repo, branch, subPath] = match;
+      let apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents`;
+      if (subPath) {
+        apiUrl += `/${subPath}`;
+      }
+      if (branch) {
+        apiUrl += `?ref=${encodeURIComponent(branch)}`;
+      }
+      return apiUrl;
+    }
+
+    async function loadFromGitHubUrl(rawUrl, fromModal = false) {
+      const setStatus = (msg, type) => {
+        if (fromModal) {
+          githubStatusEl.textContent = msg;
+          githubStatusEl.className = `status-msg ${type}`;
+        } else {
+          emptyDescEl.textContent = msg;
+        }
+      };
+
+      try {
+        setStatus('Connecting to GitHub API...', 'loading');
+        if (fromModal) fetchGithubBtn.disabled = true;
+
+        const apiUrl = parseGitHubUrl(rawUrl);
+        const dirRes = await fetch(apiUrl, {
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
+        });
+
+        if (!dirRes.ok) {
+          if (dirRes.status === 404) throw new Error('Repository or folder not found (404). Make sure the repo is public.');
+          if (dirRes.status === 403) throw new Error('GitHub API rate limit exceeded. Try again shortly.');
+          throw new Error(`GitHub API error (${dirRes.status}).`);
+        }
+
+        const entries = await dirRes.json();
+        if (!Array.isArray(entries)) {
+          throw new Error('The provided URL points to a single file, not a directory.');
+        }
+
+        const jsonEntries = entries.filter(
+          item => item.type === 'file' && item.name.toLowerCase().endsWith('.json') && item.download_url
+        );
+
+        if (jsonEntries.length === 0) {
+          throw new Error('No .json files found in that GitHub directory.');
+        }
+
+        // Natural sort: day1.json, day2.json, ..., day10.json
+        jsonEntries.sort((a, b) =>
+          a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
+        );
+
+        setStatus(`Downloading ${jsonEntries.length} quiz file(s)...`, 'loading');
+
+        const results = await Promise.all(
+          jsonEntries.map(async (entry) => {
+            try {
+              const fileRes = await fetch(entry.download_url);
+              if (!fileRes.ok) return null;
+              const text = await fileRes.text();
+              const cleaned = text.trim().replace(/^```json\s*|```\s*$/g, '');
+              const parsed = JSON.parse(cleaned);
+              if (parsed && Array.isArray(parsed.questions)) {
+                return {
+                  fileName: entry.name.replace(/\.json$/i, ''),
+                  data: parsed
+                };
+              }
+            } catch (e) {
+              console.warn(`Skipped invalid JSON from GitHub: ${entry.name}`);
+            }
+            return null;
+          })
+        );
+
+        const validQuizzes = results.filter(Boolean);
+        if (validQuizzes.length === 0) {
+          throw new Error('Found .json files, but none matched the valid quiz schema.');
+        }
+
+        localStorage.setItem(GITHUB_STORAGE_KEY, rawUrl.trim());
+        scannedQuizzes = validQuizzes;
+        githubModal.classList.remove('active');
+        populateDropdown('github');
+      } catch (err) {
+        setStatus(err.message, 'error');
+      } finally {
+        if (fromModal) fetchGithubBtn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // Persistent Directory Handle Storage (IndexedDB) for Local Folder
     // =========================================================================
     const DB_NAME = 'APCSA_QuizLoaderDB';
     const STORE_NAME = 'Handles';
@@ -712,12 +929,30 @@
       }
     }
 
-    // Check on startup if a folder was previously linked
+    // Startup: Check URL query param (?repo=...), saved GitHub URL, or local IndexedDB handle
     window.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const repoParam = params.get('repo');
+      if (repoParam) {
+        await loadFromGitHubUrl(repoParam, false);
+        return;
+      }
+
+      const savedGithubUrl = localStorage.getItem(GITHUB_STORAGE_KEY);
+      if (savedGithubUrl) {
+        emptyTitleEl.textContent = 'Saved GitHub Quiz Repository';
+        emptyDescEl.textContent = savedGithubUrl;
+        heroReconnectBtn.textContent = '🌐 Re-load Saved GitHub Repo';
+        heroReconnectBtn.style.display = 'inline-block';
+        heroReconnectBtn.onclick = () => loadFromGitHubUrl(savedGithubUrl, false);
+        return;
+      }
+
       const savedHandle = await getSavedDirHandle();
       if (savedHandle) {
-        emptyTitleEl.textContent = `Linked Folder: "${savedHandle.name}"`;
+        emptyTitleEl.textContent = `Linked Local Folder: "${savedHandle.name}"`;
         emptyDescEl.textContent = `Click below to re-scan "${savedHandle.name}" and load all daily JSON quizzes.`;
+        heroReconnectBtn.textContent = '🔄 Re-scan Saved Local Folder';
         heroReconnectBtn.style.display = 'inline-block';
         heroReconnectBtn.onclick = async () => {
           const perm = await savedHandle.requestPermission({ mode: 'read' });
@@ -729,7 +964,7 @@
     });
 
     // =========================================================================
-    // Directory & File Scanning Logic
+    // Local Directory & File Scanning Logic
     // =========================================================================
     async function triggerFolderScan() {
       if ('showDirectoryPicker' in window) {
@@ -737,11 +972,8 @@
           const dirHandle = await window.showDirectoryPicker();
           await saveDirHandle(dirHandle);
           await readDirectoryHandle(dirHandle);
-        } catch (err) {
-          // User cancelled picker
-        }
+        } catch (err) {}
       } else {
-        // Fallback for Firefox/Safari
         fallbackDirInput.click();
       }
     }
@@ -754,21 +986,20 @@
           files.push(file);
         }
       }
-      await processJsonFiles(files);
+      await processLocalJsonFiles(files);
     }
 
     fallbackDirInput.addEventListener('change', async (e) => {
       const files = Array.from(e.target.files).filter(f => f.name.toLowerCase().endsWith('.json'));
-      await processJsonFiles(files);
+      await processLocalJsonFiles(files);
     });
 
-    async function processJsonFiles(files) {
+    async function processLocalJsonFiles(files) {
       if (files.length === 0) {
         alert('No .json files found in the selected folder.');
         return;
       }
 
-      // Natural sort: day1.json, day2.json, ..., day10.json
       files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
 
       scannedQuizzes = [];
@@ -793,10 +1024,10 @@
         return;
       }
 
-      populateDropdown();
+      populateDropdown('local');
     }
 
-    function populateDropdown() {
+    function populateDropdown(sourceType) {
       quizSelector.innerHTML = '';
       scannedQuizzes.forEach((item, index) => {
         const opt = document.createElement('option');
@@ -806,16 +1037,18 @@
       });
 
       quizSelector.style.display = 'inline-block';
-      scanFolderBtn.textContent = `📂 Re-scan (${scannedQuizzes.length})`;
+      if (sourceType === 'github') {
+        openGithubBtn.textContent = `🌐 GitHub (${scannedQuizzes.length})`;
+      } else {
+        scanFolderBtn.textContent = `📂 Local (${scannedQuizzes.length})`;
+      }
 
-      // Load the latest day by default
       const latestIdx = scannedQuizzes.length - 1;
       quizSelector.value = latestIdx;
       quizData = scannedQuizzes[latestIdx].data;
       initQuiz();
     }
 
-    // Single JSON File Loader
     openFileBtn.addEventListener('click', () => singleFileInput.click());
 
     singleFileInput.addEventListener('change', async (e) => {
@@ -839,6 +1072,10 @@
     // =========================================================================
     // Core Quiz Engine
     // =========================================================================
+    function formatMultiline(str) {
+      return String(str ?? '').replace(/\\n/g, '\n');
+    }
+
     function initQuiz() {
       emptyStateEl.style.display = 'none';
       resultsScreenEl.style.display = 'none';
@@ -870,7 +1107,7 @@
       if (q.code) {
         contentGridEl.classList.remove('no-code');
         codeContainerEl.style.display = 'block';
-        codeBlockEl.textContent = q.code;
+        codeBlockEl.textContent = formatMultiline(q.code);
       } else {
         contentGridEl.classList.add('no-code');
         codeContainerEl.style.display = 'none';
@@ -884,15 +1121,11 @@
       const labels = ['A', 'B', 'C', 'D', 'E'];
       q.options.forEach((optText, idx) => {
         const btn = document.createElement('button');
-  btn.className = 'option-btn';
-  btn.innerHTML = `<span class="option-key">${labels[idx]}</span><span class="option-text"></span>`;
-  
-  // Converts any literal "\\n" from LLM output into actual "\n" newlines
-  const formattedText = String(optText).replace(/\\n/g, '\n');
-  btn.querySelector('.option-text').textContent = formattedText;
-  
-  btn.addEventListener('click', () => selectOption(idx));
-  optionsGridEl.appendChild(btn);
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-key">${labels[idx]}</span><span class="option-text"></span>`;
+        btn.querySelector('.option-text').textContent = formatMultiline(optText);
+        btn.addEventListener('click', () => selectOption(idx));
+        optionsGridEl.appendChild(btn);
       });
     }
 
@@ -913,7 +1146,7 @@
 
       const q = quizData.questions[currentQuestionIndex];
       const total = quizData.questions.length;
-      const correctText = q.options[q.correct_answer_index];
+      const correctText = formatMultiline(q.options[q.correct_answer_index]);
 
       if (!isSubmitted) {
         isSubmitted = true;
@@ -937,8 +1170,8 @@
         });
 
         feedbackBoxEl.className = `feedback-box ${isCorrect ? 'correct' : 'wrong'}`;
-        feedbackTitleEl.textContent = isCorrect ? '✓ Correct!' : `✗ Incorrect — Correct Answer: ${correctText}`;
-        feedbackExplanationEl.textContent = q.explanation;
+        feedbackTitleEl.textContent = isCorrect ? '✓ Correct!' : `✗ Incorrect — Correct Answer:\n${correctText}`;
+        feedbackExplanationEl.textContent = formatMultiline(q.explanation);
 
         submitBtn.textContent = (currentQuestionIndex === total - 1) ? 'See Final Results →' : 'Next Question →';
       } else {
@@ -971,7 +1204,33 @@
       document.getElementById('results-sub').textContent = `Class answered ${score} out of ${total} questions correctly.`;
     }
 
+    // =========================================================================
     // Event Listeners
+    // =========================================================================
+    function openGithubModal() {
+      githubStatusEl.className = 'status-msg';
+      githubUrlInput.value = localStorage.getItem(GITHUB_STORAGE_KEY) || '';
+      githubModal.classList.add('active');
+      githubUrlInput.focus();
+    }
+
+    openGithubBtn.addEventListener('click', openGithubModal);
+    heroGithubBtn.addEventListener('click', openGithubModal);
+    closeGithubBtn.addEventListener('click', () => githubModal.classList.remove('active'));
+
+    fetchGithubBtn.addEventListener('click', () => {
+      if (githubUrlInput.value.trim()) {
+        loadFromGitHubUrl(githubUrlInput.value, true);
+      }
+    });
+
+    githubUrlInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && githubUrlInput.value.trim()) {
+        e.preventDefault();
+        loadFromGitHubUrl(githubUrlInput.value, true);
+      }
+    });
+
     scanFolderBtn.addEventListener('click', triggerFolderScan);
     heroScanBtn.addEventListener('click', triggerFolderScan);
 
@@ -994,7 +1253,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (!quizData || quizBodyEl.style.display === 'none') return;
+      if (githubModal.classList.contains('active') || !quizData || quizBodyEl.style.display === 'none') return;
 
       if (['1', '2', '3', '4', '5'].includes(e.key) && !isSubmitted) {
         const idx = parseInt(e.key, 10) - 1;

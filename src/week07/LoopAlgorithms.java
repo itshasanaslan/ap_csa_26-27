@@ -34,7 +34,21 @@ public class LoopAlgorithms {
      * Precondition: start >= 1. Returns 0 if start == 1.
      */
     public static int collatzSequenceLength(int start) {
-        return 0;
+        int steps = 0;
+
+        while (start > 1 ) {
+            if (start % 2 == 0) {
+                start /= 2;
+            }
+            else  {
+                    start *= 3;
+                    start++;
+            }
+            steps++;
+        }
+
+        return steps;
+
     }
 
     public static void main(String[] args) {
