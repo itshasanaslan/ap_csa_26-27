@@ -51,9 +51,11 @@ public class ForLoopPatterns {
      */
     public static int factorial(int n) {
         int product = 1;
+
         for (int i = 1; i <= n; i++) {
-            product *= i;
+          product *= i;
         }
+        
         return product;
     }
 
@@ -62,13 +64,7 @@ public class ForLoopPatterns {
      * Precondition: n > 0.
      */
     public static int countDivisors(int n) {
-        int count = 0;
-        for (int i = 1; i <= n; i++) {
-            if (n % i == 0) {
-                count++;
-            }
-        }
-        return count;
+       
     }
 
     /**
@@ -76,28 +72,14 @@ public class ForLoopPatterns {
      * Precondition: n >= 1.
      */
     public static int alternatingSum(int n) {
-        int sum = 0;
-        for (int i = 1; i <= n; i++) {
-            if (i % 2 == 1) {
-                sum += i;
-            } else {
-                sum -= i;
-            }
-        }
-        return sum;
+     
     }
 
     /**
      * Sums all even integers between low and high inclusive.
      */
     public static int sumEvenInRange(int low, int high) {
-        int sum = 0;
-        for (int i = low; i <= high; i++) {
-            if (i % 2 == 0) {
-                sum += i;
-            }
-        }
-        return sum;
+       
     }
 
     public static void main(String[] args) {

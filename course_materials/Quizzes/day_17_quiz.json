@@ -1,0 +1,72 @@
+{
+  "day_id": "day16",
+  "quiz_title": "AP CS A - Day 16 Exit Quiz: Standard Selection & Iteration Algorithms",
+  "topic": "Accumulators, Min/Max Tracking, Integer Division Traps, and Factor/Primality Algorithms",
+  "questions": [
+    {
+      "id": 1,
+      "question": "A code segment is intended to find the maximum value among a series of non-zero integer values processed in a loop. For which of the following sequences of values will the code segment fail to correctly determine the maximum value?",
+      "code": "int max = 0;\nint count = 0;\nwhile (count < 4) {\n    int val = /* next value in sequence */;\n    if (val > max) {\n        max = val;\n    }\n    count++;\n}",
+      "options": [
+        "4, 12, 7, 3",
+        "15, 2, 8, 9",
+        "-8, -3, -12, -5",
+        "5, -2, 10, -4"
+      ],
+      "correct_answer_index": 2,
+      "explanation": "Because max is initialized to 0, if all numbers in the sequence are negative (such as -8, -3, -12, -5), the condition val > max will never evaluate to true. The variable max will incorrectly retain its initial value of 0, which is neither the maximum nor even present in the sequence. To correctly handle negative numbers, max should be initialized to Integer.MIN_VALUE or seeded with the very first value in the sequence."
+    },
+    {
+      "id": 2,
+      "question": "A method is intended to calculate the average of all positive even integers up to and including n (where n >= 2). Consider the following code segment. What is printed when n = 6?",
+      "code": "int sum = 0;\nint count = 0;\nfor (int i = 2; i <= n; i += 2) {\n    sum += i;\n    count++;\n}\ndouble average = sum / count;\nSystem.out.println(average);",
+      "options": [
+        "4.0",
+        "4",
+        "4.666666666666667",
+        "Compilation error"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "When n = 6, the loop adds 2, 4, 6 to sum (sum = 12) and increments count 3 times (count = 3). The expression sum / count performs integer division: 12 / 3 evaluates to 4. When assigned to double average, 4 is widened to 4.0. Note: While 12 / 3 divides evenly, if sum / count resulted in a remainder, integer division would truncate before widening unless cast as (double) sum / count."
+    },
+    {
+      "id": 3,
+      "question": "Consider the following code segment intended to determine if an integer n (n > 1) is prime. Which of the following best describes the behavior of this code segment?",
+      "code": "boolean isPrime = true;\nfor (int i = 2; i < n; i++) {\n    if (n % i == 0) {\n        isPrime = false;\n    } else {\n        isPrime = true;\n    }\n}",
+      "options": [
+        "It correctly sets isPrime to true for all prime numbers and false for all composite numbers.",
+        "It incorrectly sets isPrime based solely on whether n is divisible by n - 1.",
+        "It results in an infinite loop because isPrime is reset in every iteration.",
+        "It results in an ArithmeticException when i divides evenly into n."
+      ],
+      "correct_answer_index": 1,
+      "explanation": "The else branch resets isPrime to true whenever n is not divisible by the current value of i. Consequently, any previous setting of isPrime = false (when a factor was found) is overwritten. The final value of isPrime simply reflects whether n % (n - 1) == 0. For example, for n = 9, i = 3 sets isPrime to false, but subsequent iterations (i = 4, 5, 6, 7, 8) reset isPrime to true, resulting in an incorrect output of true."
+    },
+    {
+      "id": 4,
+      "question": "Consider the following method. What value is returned as a result of the call processDigits(24058)?",
+      "code": "public static int processDigits(int n) {\n    int count = 0;\n    while (n > 0) {\n        int digit = n % 10;\n        if (digit % 2 != 0 || digit == 0) {\n            count++;\n        }\n        n /= 10;\n    }\n    return count;\n}",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "The method extracts digits from right to left: 8 (even, non-zero: no count), 5 (odd: count = 1), 0 (zero: count = 2), 4 (even, non-zero: no count), 2 (even, non-zero: no count). The condition checks if a digit is odd or equal to 0. Exactly two digits satisfy the condition (5 and 0), so the method returns 2."
+    },
+    {
+      "id": 5,
+      "question": "A programmer writes the following code segment to find the smallest factor of an integer num greater than 1. Which loop header correctly and efficiently finds the smallest factor?",
+      "code": "// Goal: find the smallest integer factor of num greater than 1\nint factor = 2;\n/* missing loop header */ {\n    factor++;\n}\nSystem.out.println(factor);",
+      "options": [
+        "while (num % factor != 0)",
+        "while (num % factor == 0)",
+        "while (factor < num && num % factor == 0)",
+        "while (factor <= num / 2)"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "The loop should continue incrementing factor as long as factor is NOT a divisor of num (num % factor != 0). The moment a factor evenly divides num, num % factor == 0 becomes true, the condition num % factor != 0 evaluates to false, and the loop terminates with factor holding the smallest divisor greater than 1."
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 package week08;
+
 public class ForLoopPatterns {
 
     /**
@@ -9,7 +10,11 @@ public class ForLoopPatterns {
      * @return n!
      */
     public static int factorial(int n) {
-   
+        int product = 1;
+        for (int i = 1; i <= n; i++) {
+          product *= i;
+        }
+        return product;
     }
 
     /**
@@ -20,9 +25,17 @@ public class ForLoopPatterns {
      * @return number of positive divisors
      */
     public static int countDivisors(int n) {
-     
-       
-    }
+        int count = 0;
+
+        for (int i = 1; i <= n; i++ ) {
+                if (n % i == 0) {
+                    count++;
+                }
+        }
+
+
+        return count;
+    }   
 
     /**
      * Computes the alternating series sum 1 - 2 + 3 - 4 + ... +/- n.
@@ -32,7 +45,18 @@ public class ForLoopPatterns {
      * @return alternating sum
      */
     public static int alternatingSum(int n) {
-     
+        int sum = 0;
+        for (int eachNumber = 1; eachNumber <= n; eachNumber++) {
+            // test later
+            if (eachNumber % 2 == 1) {
+                sum += eachNumber;
+            }
+            else {
+                sum -= eachNumber;
+            }
+        }
+
+        return sum;
     }
 
     /**
@@ -43,7 +67,16 @@ public class ForLoopPatterns {
      * @return sum of all even integers in [low, high], or 0 if low > high
      */
     public static int sumEvenInRange(int low, int high) {
-     
+
+        int sum = 0;
+
+        for (int i = low; i <= high; i++) {
+            if (i % 2 == 0) {
+                sum += i;
+            }
+        }
+
+        return sum;
     }
 
     public static void main(String[] args) {
