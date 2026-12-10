@@ -1,3 +1,5 @@
+package week09;
+
 /**
  * Standard Selection & Iteration Algorithms: StandardAlgorithms.java
  * Focus: Algorithms without data structures (Unit 2)
@@ -12,7 +14,24 @@ public class StandardAlgorithms {
      * @return difference between maximum and minimum digits [0..9]
      */
     public static int digitRange(int number) {
-       return 0;
+        if (number == 0) {
+            return 0;
+        }
+        int num = Math.abs(number);
+        int maxDigit = Integer.MIN_VALUE;
+        int minDigit = Integer.MAX_VALUE;
+
+        while (num > 0) {
+            int digit = num % 10;
+            if (digit > maxDigit) {
+                maxDigit = digit;
+            }
+            if (digit < minDigit) {
+                minDigit = digit;
+            }
+            num /= 10;
+        }
+        return maxDigit - minDigit;
     }
 
     /**
@@ -25,7 +44,31 @@ public class StandardAlgorithms {
      * @return floating-point average of matching numbers, or 0.0 if none exist
      */
     public static double averageOfMultiples(int low, int high, int divisor) {
-        return 0;
+        // store a sum
+        int sum = 0;
+        // store counter
+        int counter = 0;
+
+        /**
+         * iteration:
+         * if divided by divisor:
+         * add to sum and increment the counter
+         */
+
+        for (int i = low; i <= high; i++) {
+            if (i % divisor == 0) {
+                sum += i;
+                counter++;
+            }
+        }
+
+        if (counter == 0) {
+            return 0.0;
+        }
+
+        double average = (double) sum / counter;
+        return average;
+
     }
 
     /**
@@ -46,7 +89,7 @@ public class StandardAlgorithms {
      * @return count of prime numbers
      */
     public static int countPrimes(int low, int high) {
-            return 0;
+        return 0;
     }
 
     /**
@@ -57,7 +100,7 @@ public class StandardAlgorithms {
      * @return the maximum integer encountered in the sequence
      */
     public static int collatzMax(int start) {
-       return 0;
+        return 0;
     }
 
     public static void main(String[] args) {

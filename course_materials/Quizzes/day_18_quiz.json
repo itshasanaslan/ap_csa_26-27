@@ -1,0 +1,72 @@
+{
+  "day_id": "day18",
+  "quiz_title": "AP CS A - Day 18 Exit Quiz: Implementing String Algorithms",
+  "topic": "String Traversal, Substring Filtering, String Reversal, indexOf Loops, and Bounds Safety",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Consider the following method. What is returned as a result of the call mystery(\"banana\")?",
+      "code": "public static String mystery(String str) {\n    String result = \"\";\n    for (int i = 0; i < str.length(); i++) {\n        String ch = str.substring(i, i + 1);\n        if (!ch.equals(\"a\")) {\n            result = ch + result;\n        }\n    }\n    return result;\n}",
+      "options": [
+        "\"bnn\"",
+        "\"nnb\"",
+        "\"anana\"",
+        "\"ananab\""
+      ],
+      "correct_answer_index": 1,
+      "explanation": "The loop visits each character of \"banana\" from left to right. Whenever the character is not \"a\", it prepends that character to result (ch + result). The non-\"a\" characters encountered in order are \"b\", \"n\", \"n\". Prepending each gives \"b\", then \"nb\", then \"nnb\"."
+    },
+    {
+      "id": 2,
+      "question": "The following method is intended to count how many times the two-character substring \"hi\" appears in text. When tested, it throws a StringIndexOutOfBoundsException. Which change fixes the error?",
+      "code": "public static int countHi(String text) {\n    int count = 0;\n    for (int i = 0; i < text.length(); i++) {\n        if (text.substring(i, i + 2).equals(\"hi\")) {\n            count++;\n        }\n    }\n    return count;\n}",
+      "options": [
+        "Change int i = 0; to int i = 1;",
+        "Change i < text.length(); to i <= text.length() - 2;",
+        "Change text.substring(i, i + 2) to text.substring(i, i + 1)",
+        "Change i++ to i += 2"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "On the final iteration when i equals text.length() - 1, text.substring(i, i + 2) attempts to access index text.length() + 1, which is out of bounds. Stopping the loop at i <= text.length() - 2 (equivalently i < text.length() - 1) ensures i + 2 never exceeds text.length()."
+    },
+    {
+      "id": 3,
+      "question": "Consider the following code segment. What is printed as a result of executing this code segment?",
+      "code": "String s = \"mississippi\";\nint count = 0;\nwhile (s.indexOf(\"is\") != -1) {\n    int idx = s.indexOf(\"is\");\n    s = s.substring(idx + 2);\n    count++;\n}\nSystem.out.println(count + \" \" + s);",
+      "options": [
+        "2 sippi",
+        "2 ssippi",
+        "1 sissippi",
+        "0 mississippi"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Initially s = \"mississippi\". Iteration 1: indexOf(\"is\") returns 1; s becomes s.substring(3), which is \"sissippi\"; count becomes 1. Iteration 2: in \"sissippi\", indexOf(\"is\") returns 1; s becomes s.substring(3), which is \"sippi\"; count becomes 2. Now \"sippi\".indexOf(\"is\") returns -1, so the loop terminates and prints \"2 sippi\"."
+    },
+    {
+      "id": 4,
+      "question": "Consider the following code segment, which is intended to count the number of uppercase \"A\" characters in word. When tested with word = \"ABACUS\", it prints 0 instead of 2. Why does this occur?",
+      "code": "String word = \"ABACUS\";\nint count = 0;\nfor (int i = 0; i < word.length(); i++) {\n    if (word.substring(i, i + 1) == \"A\") {\n        count++;\n    }\n}\nSystem.out.println(count);",
+      "options": [
+        "The loop condition i < word.length() skips the first character.",
+        "word.substring(i, i + 1) returns a new String object, so == compares memory references rather than character content.",
+        "word.substring(i, i + 1) returns two characters instead of one.",
+        "Strings are immutable, so count cannot be incremented inside the loop."
+      ],
+      "correct_answer_index": 1,
+      "explanation": "Calling substring creates a new String object on the heap. Using == compares object references (memory addresses), which evaluates to false when compared against the string literal \"A\". Replacing == with .equals(\"A\") compares character contents and produces 2."
+    },
+    {
+      "id": 5,
+      "question": "Consider the following method. Which of the following best describes what the method returns for any non-empty String s?",
+      "code": "public static boolean check(String s) {\n    for (int i = 0; i < s.length() - 1; i++) {\n        String curr = s.substring(i, i + 1);\n        String next = s.substring(i + 1, i + 2);\n        if (curr.equals(next)) {\n            return true;\n        }\n    }\n    return false;\n}",
+      "options": [
+        "Returns true if all characters in s are identical; false otherwise.",
+        "Returns true if s contains at least two adjacent identical characters; false otherwise.",
+        "Returns true if the first and last characters of s are identical; false otherwise.",
+        "Always throws a StringIndexOutOfBoundsException."
+      ],
+      "correct_answer_index": 1,
+      "explanation": "In each iteration, curr is the character at index i and next is the character at index i + 1. The loop stops at i < s.length() - 1 so i + 2 never goes out of bounds. The moment two adjacent characters match, it immediately returns true; if the loop finishes without finding any adjacent pair, it returns false."
+    }
+  ]
+}
