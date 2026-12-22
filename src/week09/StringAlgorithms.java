@@ -4,6 +4,11 @@
 public class StringAlgorithms {
 
     /**
+     * String Manipulation
+     * Strings are immutable
+     * String s = "1";
+     * s = "aaaa";
+     * String "Hello I am " + 5 + " years old";
      * Counts the number of lowercase or uppercase vowels ('a', 'e', 'i', 'o', 'u')
      * in the given string.
      *
@@ -12,7 +17,20 @@ public class StringAlgorithms {
      */
     public static int countVowels(String str) {
         // TODO: Traverse str with substring(i, i + 1) and .equals(...)
-        return 0;
+        // emir and inci are in the class right now.
+        int count = 0;
+        str = str.toLowerCase();
+
+        for (int letter = 0; letter < str.length(); letter++) {
+            String currentLetter = str.substring(letter, letter + 1);
+            if (currentLetter.equals("a") || currentLetter.equals("e") ||
+                    currentLetter.equals("i") || currentLetter.equals("o") ||
+                    currentLetter.equals("u")) {
+                count++;
+            }
+        }
+
+        return count;
     }
 
     /**
@@ -21,9 +39,22 @@ public class StringAlgorithms {
      * @param str the input string
      * @return reversed copy of str
      */
-    public static String reverseString(String str) {
+    public static String reverseString(String text) {
         // TODO: Build a reversed String without mutating str
-        return "";
+        // text = "Hello my name is Kaan.";
+        // have a piece of paper
+        // go to the last letter. Starting from the right to the left.
+        // go by one and write it on the piece of paper
+        // emir
+        // the string that is the same as reserved = palindrome
+        String reversed = "";
+
+        for (int i = text.length() - 1; i >= 0; i--) {
+            String currentLetter = text.substring(i, i + 1);
+            reversed += currentLetter;
+        }
+
+        return reversed;
     }
 
     /**
@@ -36,7 +67,18 @@ public class StringAlgorithms {
      */
     public static int countOccurrences(String text, String target) {
         // TODO: Use a sliding window with safe upper loop bounds
-        return 0;
+
+        int count = 0;
+        int lengthOfTarget = target.length();
+        text = text.toLowerCase();
+        target = target.toLowerCase();
+        for (int i = 0; i <= text.length() - lengthOfTarget; i++) {
+            String currentPhrase = text.substring(i, i + lengthOfTarget);
+            if (target.equals(currentPhrase)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /**
@@ -48,7 +90,19 @@ public class StringAlgorithms {
      * @return text with every occurrence of target removed
      */
     public static String removeAll(String text, String target) {
+        // text = "missisipi", target = "is"
+        // human compiler
         // TODO: Use a while loop with indexOf and substring
+
+        // missisipi
+
+        int pos = text.indexOf(target);
+
+        while (pos != -1) {
+            text = text.substring(0, pos) + text.substring(pos + target.length());
+            pos = text.indexOf(target);
+        }
+
         return text;
     }
 
@@ -64,11 +118,13 @@ public class StringAlgorithms {
         System.out.println("reverseString(\"racecar\"): " + reverseString("racecar") + " [Expected: racecar]");
 
         // Test 3: countOccurrences
-        System.out.println("countOccurrences(\"banana\", \"ana\"): " + countOccurrences("banana", "ana") + " [Expected: 2]");
+        System.out.println(
+                "countOccurrences(\"banana\", \"ana\"): " + countOccurrences("banana", "ana") + " [Expected: 2]");
         System.out.println("countOccurrences(\"hello\", \"z\"): " + countOccurrences("hello", "z") + " [Expected: 0]");
 
         // Test 4: removeAll
-        System.out.println("removeAll(\"mississippi\", \"is\"): " + removeAll("mississippi", "is") + " [Expected: mssippi]");
+        System.out.println(
+                "removeAll(\"mississippi\", \"is\"): " + removeAll("mississippi", "is") + " [Expected: mssippi]");
         System.out.println("removeAll(\"a b c d\", \" \"): " + removeAll("a b c d", " ") + " [Expected: abcd]");
     }
 }
