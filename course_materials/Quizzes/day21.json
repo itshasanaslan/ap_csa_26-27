@@ -1,0 +1,72 @@
+{
+  "day_id": "day21",
+  "quiz_title": "AP CS A - Day 19 Exit Quiz: Nested Iteration & Run-Time Analysis",
+  "topic": "Nested Loops, Dependent Loop Bounds, Nested String Traversal, and Statement Execution Counts",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Consider the following code segment. How many times will the statement in line 6 be executed as a result of running this code segment?",
+      "code": "int j = 1;\nwhile (j < 4) {\n    for (int k = 0; k <= 4; k++) {\n        System.out.println(\"hello\"); // line 6\n    }\n    j++;\n}",
+      "options": [
+        "12",
+        "16",
+        "15",
+        "20"
+      ],
+      "correct_answer_index": 2,
+      "explanation": "The outer while loop runs for j = 1, 2, and 3 (3 iterations). For each outer iteration, the inner for loop runs for k = 0, 1, 2, 3, and 4 (5 iterations because of <= 4). Therefore, line 6 executes 3 * 5 = 15 times."
+    },
+    {
+      "id": 2,
+      "question": "The following code segment is intended to print the output shown below. Which of the following can be used to replace /* missing code */ so that this code segment works as intended?\n\nIntended output:\n0 1 2 3 \n0 1 2 \n0 1 \n0 ",
+      "code": "for (int j = 4; j > 0; j--) {\n    for (/* missing code */) {\n        System.out.print(k + \" \");\n    }\n    System.out.println();\n}",
+      "options": [
+        "int k = 0; k < j; k++",
+        "int k = 0; k <= j; k++",
+        "int k = j; k > 0; k--",
+        "int k = j; k >= 0; k--"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "On the first row, j = 4 and the output is 0 1 2 3, so k starts at 0 and stops while k < j. On subsequent rows (j = 3, 2, 1), k < j produces 0 1 2, then 0 1, then 0."
+    },
+    {
+      "id": 3,
+      "question": "Consider the following code segment. What is printed when it executes?",
+      "code": "int count = 0;\nfor (int outer = 1; outer <= 4; outer++) {\n    for (int inner = outer; inner <= 4; inner++) {\n        count++;\n    }\n}\nSystem.out.println(count);",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "10"
+      ],
+      "correct_answer_index": 3,
+      "explanation": "When outer = 1, inner runs 1..4 (4 times). When outer = 2, inner runs 2..4 (3 times). When outer = 3, inner runs 3..4 (2 times). When outer = 4, inner runs 4..4 (1 time). Total executions = 4 + 3 + 2 + 1 = 10."
+    },
+    {
+      "id": 4,
+      "question": "A student writes the following code segment to print a 3-by-4 grid of asterisks (*), but it only prints 1 row of 4 asterisks instead of 3 rows. What is the bug?",
+      "code": "int r = 1;\nint c = 1;\nwhile (r <= 3) {\n    while (c <= 4) {\n        System.out.print(\"*\");\n        c++;\n    }\n    System.out.println();\n    r++;\n}",
+      "options": [
+        "The outer loop condition should be r < 3.",
+        "c is initialized outside the outer loop and is never reset to 1 before the next row.",
+        "System.out.println() should be inside the inner while loop.",
+        "c++ should be placed inside the outer loop instead of the inner loop."
+      ],
+      "correct_answer_index": 1,
+      "explanation": "After the first row finishes, c is 5. Because int c = 1; is placed before the outer while loop, c remains 5 on rows 2 and 3, so the inner condition c <= 4 is immediately false. Moving int c = 1; inside the outer loop fixes the bug."
+    },
+    {
+      "id": 5,
+      "question": "Consider the following method. What is returned by mystery(\"radar\")?",
+      "code": "public static int mystery(String s) {\n    int matches = 0;\n    for (int i = 0; i < s.length() - 1; i++) {\n        for (int j = i + 1; j < s.length(); j++) {\n            if (s.substring(i, i + 1).equals(s.substring(j, j + 1))) {\n                matches++;\n            }\n        }\n    }\n    return matches;\n}",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_answer_index": 2,
+      "explanation": "The nested loops compare every pair of distinct indices (i < j) in \"radar\" (indices 0='r', 1='a', 2='d', 3='a', 4='r'). The matching pairs are (0, 4) for 'r' and (1, 3) for 'a', so matches becomes 2."
+    }
+  ]
+}
